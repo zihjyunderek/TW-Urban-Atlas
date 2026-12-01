@@ -1,0 +1,16 @@
+# Local stack. Phase 1: PostGIS only; the API (FastAPI) and the tile server join in phase 2.
+#   cp .env.example .env   (set the password)
+#   docker compose up -d db
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"        # local machine only; 5433 so it can run beside Plimsoll
+    volumes:
+      - ./db/data:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
