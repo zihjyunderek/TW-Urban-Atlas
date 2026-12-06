@@ -6,9 +6,9 @@ Taiwan urban, property and access database (PostgreSQL + PostGIS) built only fro
 
 | Item | Value |
 | --- | --- |
-| Run | `uv sync --extra dev` · `uv run pytest` · `uv run ruff check src tests` · `docker compose up -d db` |
+| Run | `uv sync --extra dev` · `uv run pytest` · `uv run ruff check src tests` · `uv run python db/00_setup.py` (native PostgreSQL + PostGIS, `docs/database_setup.md`) |
 | Data | `data/catalog.yaml` lists every dataset; `data/raw/` is gitignored and rebuilt by `twatlas.catalog.download`; `data/staged/` holds cleaned Parquet |
-| Python | 3.12 only, exact versions in `pyproject.toml` / `uv.lock` |
+| Python | 3.14 via uv — `pyproject.toml` + `uv.lock` |
 | Do not touch | `data/catalog.yaml` licence fields; a study's `data/` once its results are published |
 
 ## Gotchas
@@ -22,12 +22,14 @@ Taiwan urban, property and access database (PostgreSQL + PostGIS) built only fro
 
 1. Open data and published methods only. Nothing from any client or employer engagement (data, index definitions, weights, survey items, code or decks) enters this repository, and no client or employer is named.
 2. No silent fallbacks: a changed file format fails fast (`realprice.read`).
-3. Changes go by branch and pull request.
+3. Agents commit locally on `main`; the owner pushes; no pull requests unless asked (Derek-skills 03 §5.1).
 4. Ask Derek before deleting data, force-pushing, or publishing anything.
 
 ## Skills
 
 Derek's skills are installed platform-side and trigger on demand. Master repo: `D:\Github-2026\Derek-skills` (GitHub `zihjyunderek/Derek-skills`); skills 03, 04, 05, 07, 16 and 18 apply most here.
+
+This file wins over Derek's skills inside this repo; the skills fill what it leaves open. Agents commit locally; the owner pushes (Derek-skills 03 §5.1).
 
 ## Decisions & state
 

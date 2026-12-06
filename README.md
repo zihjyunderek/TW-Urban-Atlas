@@ -6,7 +6,7 @@
 | --- | --- |
 | Purpose | A PostgreSQL + PostGIS database of Taiwan urban, property and access data, with studies and interactive maps built on it |
 | Status | v0.1: dataset catalogue, schema, real-price parser with tests; first study planned (transit access and housing prices) |
-| Run | `uv sync --extra dev` · `uv run pytest` · `docker compose up -d db` |
+| Run | `uv sync --extra dev` · `uv run pytest` · `uv run python db/00_setup.py` |
 | Outputs | `studies/{date}_{topic}/` (notebook, deck, data), `web/` (static site, phase 2) |
 | Data | Government open data under the Open Government Data License, version 1.0; every source in [data/catalog.yaml](data/catalog.yaml) |
 
@@ -41,14 +41,14 @@ TW-Urban-Atlas/
 ├── web/                  # Astro site (phase 2)
 ├── evals/checks.md       # yes/no checks for scheduled maintenance
 ├── tests/
-└── docker-compose.yml    # local PostGIS (127.0.0.1:5433)
+└── db/00_setup.py        # creates the database on the local PostgreSQL + PostGIS, applies db/migrations
 ```
 
 ## Database
 
 ```bash
 cp .env.example .env              # set the password
-docker compose up -d db           # PostGIS on 127.0.0.1:5433, schema atlas
+uv run python db/00_setup.py      # database atlas on localhost:5432 (native PostgreSQL + PostGIS: docs/database_setup.md)
 ```
 
 Geometries are stored in EPSG:3826 (metres), so distances and areas are computed in a projected system. Applications connect through `atlas_reader`; loaders through `atlas_writer`; neither can change the schema.
