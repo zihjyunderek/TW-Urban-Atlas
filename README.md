@@ -59,4 +59,4 @@ Only open government data and published methods. Raw downloads stay out of git; 
 
 ## License
 
-Not yet chosen; until then all rights are reserved.
+Code: BSD 3-Clause (`LICENSE.txt`). Data: each source keeps its own licence, recorded in `data/catalog.yaml`; the government sources are under the Open Government Data License, version 1.0 (政府資料開放授權條款－第 1 版).

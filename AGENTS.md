@@ -9,6 +9,7 @@ Taiwan urban, property and access database (PostgreSQL + PostGIS) built only fro
 | Run | `uv sync --extra dev` · `uv run pytest` · `uv run ruff check src tests` · `uv run python db/00_setup.py` (native PostgreSQL + PostGIS, `docs/database_setup.md`) |
 | Data | `data/catalog.yaml` lists every dataset; `data/raw/` is gitignored and rebuilt by `twatlas.catalog.download`; `data/staged/` holds cleaned Parquet |
 | Python | 3.14 via uv — `pyproject.toml` + `uv.lock` |
+| Licence | Code BSD 3-Clause (`LICENSE.txt`); data under each source's licence in `data/catalog.yaml` |
 | Do not touch | `data/catalog.yaml` licence fields; a study's `data/` once its results are published |
 
 ## Gotchas
